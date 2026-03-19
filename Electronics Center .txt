@@ -1,0 +1,1118 @@
+local TweenService = game:GetService("TweenService")
+
+local function TweenObject(obj, time, props)
+    TweenService:Create(obj, TweenInfo.new(time, Enum.EasingStyle.Linear), props):Play()
+end
+
+local function Create(class, props)
+    local inst = Instance.new(class)
+    for i,v in pairs(props) do
+        inst[i] = v
+    end
+    return inst
+end
+
+local gui = Create("ScreenGui",{Parent=game.CoreGui})
+local main = Create("Frame",{
+    Parent=gui,
+    AnchorPoint=Vector2.new(0.5,0.5),
+    Position=UDim2.new(0.5,0,0.5,0),
+    Size=UDim2.new(0,0,0,0),
+    BackgroundColor3=Color3.fromRGB(25,25,25),
+    BorderSizePixel=0
+})
+
+Instance.new("UICorner",main).CornerRadius=UDim.new(0,12)
+
+local title = Create("TextLabel",{
+    Parent=main,
+    Text="تم تشغيل سكربت مطور Electronics Center",
+    BackgroundTransparency=1,
+    Size=UDim2.new(1,0,0,50),
+    TextColor3=Color3.new(1,1,1),
+    Font=Enum.Font.GothamBold,
+    TextSize=16
+})
+
+local barBG = Create("Frame",{
+    Parent=main,
+    Position=UDim2.new(0.1,0,0.6,0),
+    Size=UDim2.new(0.8,0,0,20),
+    BackgroundColor3=Color3.fromRGB(50,50,50)
+})
+
+Instance.new("UICorner",barBG).CornerRadius=UDim.new(0,8)
+
+local bar = Create("Frame",{
+    Parent=barBG,
+    Size=UDim2.new(0,0,1,0),
+    BackgroundColor3=Color3.fromRGB(0,170,255)
+})
+
+Instance.new("UICorner",bar).CornerRadius=UDim.new(0,8)
+
+TweenObject(main,0.3,{Size=UDim2.new(0,300,0,120)})
+
+for i=1,100 do
+    TweenObject(bar,0.03,{Size=UDim2.new(i/100,0,1,0)})
+    task.wait(0.01)
+end
+
+task.wait(0.3)
+
+TweenObject(main,0.3,{Size=UDim2.new(0,0,0,0)})
+task.wait(0.3)
+gui:Destroy()
+
+-- صوت
+local Sound = Instance.new("Sound", game:GetService("SoundService"))
+Sound.SoundId = "rbxassetid://9118823103"
+Sound:Play()
+
+-- تحميل مكتبة Rayfield
+local Rayfield = loadstring(game:HttpGet('https://sirius.menu/rayfield'))()
+
+-- إنشاء النافذة
+local Window = Rayfield:CreateWindow({
+    Name = "Electronics Center",
+    LoadingTitle = "سكربت مطور Electronics Center",
+    LoadingSubtitle = "by You",
+    ConfigurationSaving = {Enabled = false}
+})
+
+local args = {
+"RolePlayName",
+"سكنات Electronics Center +وضايف"
+}
+game:GetService("ReplicatedStorage"):WaitForChild("RE"):WaitForChild("1RPNam1eTex1t"):FireServer(unpack(args))
+local args = {
+"PickingRPNameColor",
+Color3.fromRGB(100, 200, 255)
+}
+game:GetService("ReplicatedStorage"):WaitForChild("RE"):WaitForChild("1RPNam1eColo1r"):FireServer(unpack(args))
+local args = {
+"RolePlayBio",
+"تحديث الشات"
+}
+game:GetService("ReplicatedStorage"):WaitForChild("RE"):WaitForChild("1RPNam1eTex1t"):FireServer(unpack(args))
+
+--------------------------------------------------
+-- 🧍‍♂️ الاجسام
+--------------------------------------------------
+local BodyTab = Window:CreateTab("🧍‍♂️ اجسام", 10734883598)
+
+-- 👦 اولاد
+BodyTab:CreateSection("اجسام اولاد كاملة")
+
+local boys = {
+"جسم طويل برجلين",
+"طويل برجل شبح يمنى",
+"طويل برجل شبح يسرى",
+"طويل برجل مقطوعة",
+"طويل برجل مافيا يمنة",
+"طويل برجل مافيا يسرى",
+"جسم انمي 2",
+"مونستر",
+"مورفن",
+"جسم ترند",
+"جسم كيوت 1"
+}
+
+local boysLinks = {
+"%D8%AC%D8%B3%D9%85%20%D8%B7%D9%88%D9%8A%D9%84%20%D8%A8%D8%B1%D8%AC%D9%84%D9%8A%D9%86",
+"%D8%B7%D9%88%D9%8A%D9%84%20%D8%A8%D8%B1%D8%AC%D9%84%20%D8%B4%D8%A8%D8%AD%20%D9%8A%D9%85%D9%86%D9%89",
+"%D8%B7%D9%88%D9%8A%D9%84%20%D8%A8%D8%B1%D8%AC%D9%84%20%D8%B4%D8%A8%D8%AD%20%D9%8A%D8%B3%D8%B1%D9%89",
+"%D8%B7%D9%88%D9%8A%D9%84%20%D8%A8%D8%B1%D8%AC%D9%84%20%D9%85%D9%82%D8%B7%D9%88%D8%B9%D8%A9",
+"%D8%B7%D9%88%D9%8A%D9%84%20%D8%A8%D8%B1%D8%AC%D9%84%20%D9%85%D8%A7%D9%81%D9%8A%D8%A7%20%D9%8A%D9%85%D9%86%D8%A9",
+"%D8%B7%D9%88%D9%8A%D9%84%20%D8%A8%D8%B1%D8%AC%D9%84%20%D9%85%D8%A7%D9%81%D9%8A%D8%A7%20%D9%8A%D8%B3%D8%B1%D9%89",
+"%D8%AC%D8%B3%D9%85%20%D8%A7%D9%86%D9%85%D9%8A%202",
+"%D9%85%D9%88%D9%86%D8%B3%D8%AA%D8%B1",
+"%D9%85%D9%88%D8%B1%D9%81%D9%86",
+"%D8%AC%D8%B3%D9%85%20%D8%AA%D8%B1%D9%86%D8%AF",
+"%D8%AC%D8%B3%D9%85%20%D9%83%D9%8A%D9%88%D8%AA%201"
+}
+
+for i,v in ipairs(boys) do
+    BodyTab:CreateButton({
+        Name = v,
+        Callback = function()
+            loadstring(game:HttpGet("https://raw.githubusercontent.com/bruton-lua-sources/Body/refs/heads/main/"..boysLinks[i]))()
+        end
+    })
+end
+
+-- 👧 بنات
+BodyTab:CreateSection("اجسام بنات كاملة")
+
+local girlsLinks = {
+"%D8%AC%D8%B3%D9%85%20%D8%A8%D9%86%D8%AA%20%D8%B7%D9%88%D9%8A%D9%84%20%D8%A8%D8%B1%D8%AC%D9%84%D9%8A%D9%86",
+"%D8%AC%D8%B3%D9%85%20%D8%A8%D9%86%D8%AA%20%D8%B7%D9%88%D9%8A%D9%84%20%D8%A8%D8%B1%D8%AC%D9%84%20%D8%B4%D8%A8%D8%AD%20%D9%8A%D9%85%D9%86%D9%89",
+"%D8%AC%D8%B3%D9%85%20%D8%A8%D9%86%D8%AA%20%D8%B7%D9%88%D9%8A%D9%84%20%D8%A8%D8%B1%D8%AC%D9%84%20%D8%B4%D8%A8%D8%AD%20%D9%8A%D8%B3%D8%B1%D9%89",
+"%D8%AC%D8%B3%D9%85%20%D8%A8%D9%86%D8%AA%20%D8%B7%D9%88%D9%8A%D9%84%20%D8%A8%D8%B1%D8%AC%D9%84%20%D9%85%D9%82%D8%B7%D9%88%D8%B9%D8%A9",
+"%D8%AC%D8%B3%D9%85%20%D8%A8%D9%86%D8%AA%20%D8%A7%D9%86%D9%85%D9%8A"
+}
+
+local girlsNames = {
+"بنت طويل برجلين",
+"بنت شبح يمنى",
+"بنت شبح يسرى",
+"بنت مقطوعة",
+"بنت انمي"
+}
+
+for i,v in ipairs(girlsLinks) do
+    BodyTab:CreateButton({
+        Name = girlsNames[i],
+        Callback = function()
+            loadstring(game:HttpGet("https://raw.githubusercontent.com/bruton-lua-sources/Body-2/refs/heads/main/"..v))()
+        end
+    })
+end
+
+-- 🧱 R6
+BodyTab:CreateSection("R6 اجسام")
+
+for i=1,5 do
+    BodyTab:CreateButton({
+        Name = "R6_"..i,
+        Callback = function()
+            loadstring(game:HttpGet("https://raw.githubusercontent.com/bruton-lua-sources/R6/refs/heads/main/R6"..i))()
+        end
+    })
+end
+
+BodyTab:CreateButton({
+    Name = "R6_1X1X1X",
+    Callback = function()
+        loadstring(game:HttpGet("https://raw.githubusercontent.com/bruton-lua-sources/R6/refs/heads/main/R6%5Cn1X1X1X1"))()
+    end
+})
+
+BodyTab:CreateButton({
+    Name = "R6_GIRL1",
+    Callback = function()
+        loadstring(game:HttpGet("https://raw.githubusercontent.com/bruton-lua-sources/R6/refs/heads/main/R6girl"))()
+    end
+})
+
+BodyTab:CreateButton({
+    Name = "R6_GIRL2",
+    Callback = function()
+        loadstring(game:HttpGet("https://raw.githubusercontent.com/bruton-lua-sources/R6/refs/heads/main/R6girl2"))()
+    end
+})
+
+BodyTab:CreateButton({
+    Name = "R6_مقلوب",
+    Callback = function()
+        loadstring(game:HttpGet("https://raw.githubusercontent.com/bruton-lua-sources/R6/refs/heads/main/R6%D9%85%D9%82%D9%84%D9%88%D8%A8"))()
+    end
+})
+
+-- 👶 اقزام
+BodyTab:CreateSection("اجسام اقزام")
+
+for i=1,7 do
+    BodyTab:CreateButton({
+        Name = "قزم "..i,
+        Callback = function()
+            loadstring(game:HttpGet("https://raw.githubusercontent.com/bruton-lua-sources/Mini-body/refs/heads/main/%D9%82%D8%B2%D9%85%20"..i))()
+        end
+    })
+end
+
+--------------------------------------------------
+-- ✏️ الاسماء (مختصر نفس السابق)
+--------------------------------------------------
+local NameTab = Window:CreateTab("✏️ الاسماء", 10747830374)
+
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
+
+local RemoteColor = ReplicatedStorage:WaitForChild("RE"):WaitForChild("1RPNam1eColo1r")
+local RemoteText = ReplicatedStorage:WaitForChild("RE"):WaitForChild("1RPNam1eTex1t")
+
+local speed = 2
+local t = 0
+local nameOn,bioOn = false,false
+
+RunService.RenderStepped:Connect(function(dt)
+    t+=dt
+    local c = Color3.new(
+        math.sin(t*speed)*0.5+0.5,
+        math.sin(t*speed+2)*0.5+0.5,
+        math.sin(t*speed+4)*0.5+0.5
+    )
+    if nameOn then RemoteColor:FireServer("PickingRPNameColor",c) end
+    if bioOn then RemoteColor:FireServer("PickingRPBioColor",c) end
+end)
+
+NameTab:CreateToggle({Name="تلوين الاسم",Callback=function(v) nameOn=v end})
+NameTab:CreateToggle({Name="تلوين البايو",Callback=function(v) bioOn=v end})
+
+local FunTab = Window:CreateTab("🛒 متعة", 10723345749)
+
+local Basket = nil
+
+FunTab:CreateButton({
+    Name = "📦 جيب سلة",
+    Callback = function()
+        if Basket then Basket:Destroy() end
+        
+        Basket = Instance.new("Part")
+        Basket.Size = Vector3.new(10,5,10)
+        Basket.Position = LocalPlayer.Character.HumanoidRootPart.Position + Vector3.new(0,5,0)
+        Basket.Anchored = true
+        Basket.BrickColor = BrickColor.new("Bright yellow")
+        Basket.Parent = workspace
+    end
+})
+
+FunTab:CreateButton({
+    Name = "👥 جمع اللاعبين بالسلة",
+    Callback = function()
+        if not Basket then return end
+        
+        for _, player in pairs(Players:GetPlayers()) do
+            if player ~= LocalPlayer and player.Character and player.Character:FindFirstChild("HumanoidRootPart") then
+                player.Character.HumanoidRootPart.CFrame = Basket.CFrame + Vector3.new(math.random(-3,3),3,math.random(-3,3))
+                wait(1)
+            end
+        end
+    end
+})
+
+--------------------------------------------------
+-- 🎭 تبويب السكنات
+--------------------------------------------------
+local SkinsTab = Window:CreateTab("🎭 السكنات", 4483362458)
+
+SkinsTab:CreateSection("🐔 سكنات الحيوانات")
+
+local function wear(id)
+    game:GetService("ReplicatedStorage"):WaitForChild("Remotes")
+        :WaitForChild("Wear")
+        :InvokeServer(id)
+end
+
+SkinsTab:CreateButton({Name = "ديك", Callback = function() wear(13266788937) end})
+SkinsTab:CreateButton({Name = "بطة بيضاء", Callback = function() wear(12406241223) end})
+SkinsTab:CreateButton({Name = "بطة صفراء", Callback = function() wear(12406243807) end})
+SkinsTab:CreateButton({Name = "بطة سوداء", Callback = function() wear(12406246648) end})
+SkinsTab:CreateButton({Name = "دجاجة مشوية", Callback = function() wear(18706155992) end})
+
+--------------------------------------------------
+-- 👕 الملابس
+--------------------------------------------------
+local ClothesTab = Window:CreateTab("👕 الملابس", 4483362458)
+
+ClothesTab:CreateSection("👟 أحذية")
+
+ClothesTab:CreateButton({Name="أبيض", Callback=function() wear(14388009243) end})
+ClothesTab:CreateButton({Name="أسود أحمر", Callback=function() wear(14388001192) end})
+ClothesTab:CreateButton({Name="أسود", Callback=function() wear(14388004031) end})
+
+ClothesTab:CreateSection("🦴 شوك")
+
+ClothesTab:CreateButton({Name="شوك أسود", Callback=function() wear(17406577951) end})
+ClothesTab:CreateButton({Name="شوك أبيض", Callback=function() wear(17406634097) end})
+ClothesTab:CreateButton({Name="شوك كامل", Callback=function() wear(13463285148) end})
+
+ClothesTab:CreateSection("🌹 ورد")
+
+ClothesTab:CreateButton({Name="ورد أسود", Callback=function() wear(12465465333) end})
+ClothesTab:CreateButton({Name="ورد أحمر", Callback=function() wear(86738633187728) end})
+ClothesTab:CreateButton({Name="ورد وردي", Callback=function() wear(12465478536) end})
+ClothesTab:CreateButton({Name="ورد أبيض", Callback=function() wear(72175664063418) end})
+
+--------------------------------------------------
+-- 💣 تبويب التخريب
+--------------------------------------------------
+local TakhreebTab = Window:CreateTab("💣 تخريب", 4483362458)
+
+local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
+local LocalPlayer = Players.LocalPlayer
+
+local function getChar()
+    return LocalPlayer.Character or LocalPlayer.CharacterAdded:Wait()
+end
+
+--------------------------------------------------
+-- 🕳️ ثقب اسود (نسخة شغالة)
+--------------------------------------------------
+TakhreebTab:CreateSection("ثقب اسود")
+
+local blackholeEnabled = false
+local rotateMode = false
+
+TakhreebTab:CreateToggle({
+    Name = "تشغيل الثقب الأسود",
+    CurrentValue = false,
+    Callback = function(Value)
+        blackholeEnabled = Value
+    end
+})
+
+TakhreebTab:CreateButton({
+    Name = "تبديل الوضع (تجميع / دوران)",
+    Callback = function()
+        rotateMode = not rotateMode
+        Rayfield:Notify({
+            Title = "الوضع",
+            Content = rotateMode and "دوران 💥" or "تجميع 📦",
+            Duration = 3
+        })
+    end
+})
+
+-- تشغيل فعلي
+RunService.RenderStepped:Connect(function()
+    if not blackholeEnabled then return end
+
+    local char = getChar()
+    local hrp = char:FindFirstChild("HumanoidRootPart")
+    if not hrp then return end
+
+    for _, obj in pairs(workspace:GetDescendants()) do
+        if obj:IsA("BasePart") and not obj.Anchored then
+            if obj.Name:lower():find("door") or obj.Name:lower():find("car") then
+                
+                if rotateMode then
+                    -- دوران
+                    local angle = tick() * 5
+                    local offset = Vector3.new(math.cos(angle)*10, 3, math.sin(angle)*10)
+                    obj.CFrame = CFrame.new(hrp.Position + offset)
+                else
+                    -- تجميع
+                    obj.CFrame = hrp.CFrame + Vector3.new(0,5,0)
+                end
+
+            end
+        end
+    end
+end)
+
+--------------------------------------------------
+-- 🛋️ الكنبة
+--------------------------------------------------
+TakhreebTab:CreateSection("الكنبة")
+
+TakhreebTab:CreateButton({
+    Name = "جيب الكنبة",
+    Callback = function()
+        pcall(function()
+            game:GetService("ReplicatedStorage"):WaitForChild("RE")
+                :WaitForChild("1Too1l")
+                :InvokeServer("PickingTools","Couch")
+        end)
+    end
+})
+
+--------------------------------------------------
+-- 💀 سكربتات الكنبة (fling)
+--------------------------------------------------
+TakhreebTab:CreateSection("سكربتات الكنبة")
+
+TakhreebTab:CreateButton({
+    Name = "تشغيل fling GUI 1",
+    Callback = function()
+        loadstring(game:HttpGet("https://raw.githubusercontent.com/0Ben1/fe./main/Fling%20GUI"))()
+    end
+})
+
+TakhreebTab:CreateButton({
+    Name = "تشغيل fling GUI 2",
+    Callback = function()
+        loadstring(game:HttpGet("https://scriptblox.com/raw/Universal-Script-FE-Fling-GUI-10927"))()
+    end
+})
+
+TakhreebTab:CreateButton({
+    Name = "حماية من bang / رحمة",
+    Callback = function()
+        loadstring(game:HttpGet("https://raw.githubusercontent.com/zephyr10101/ignore-touchinterests/main/main"))()
+    end
+})
+
+--------------------------------------------------
+-- 🎯 اختيار لاعب
+--------------------------------------------------
+TakhreebTab:CreateSection("القتلات")
+
+local selectedPlayer = nil
+
+local function getPlayerNames()
+    local t = {}
+    for _, plr in ipairs(Players:GetPlayers()) do
+        if plr ~= LocalPlayer then
+            table.insert(t, plr.Name)
+        end
+    end
+    return t
+end
+
+local Dropdown = TakhreebTab:CreateDropdown({
+    Name = "اختر الضحية",
+    Options = getPlayerNames(),
+    CurrentOption = getPlayerNames()[1],
+    Callback = function(Value)
+        selectedPlayer = Value
+    end
+})
+
+-- تحديث تلقائي
+Players.PlayerAdded:Connect(function()
+    Dropdown:Refresh(getPlayerNames(), true)
+end)
+
+Players.PlayerRemoving:Connect(function()
+    Dropdown:Refresh(getPlayerNames(), true)
+end)
+
+--------------------------------------------------
+-- 💀 سحب اللاعب المختار
+--------------------------------------------------
+TakhreebTab:CreateButton({
+    Name = "سحب الضحية",
+    Callback = function()
+        if not selectedPlayer then return end
+
+        local target = Players:FindFirstChild(selectedPlayer)
+        if target and target.Character and target.Character:FindFirstChild("HumanoidRootPart") then
+            local hrp = getChar():FindFirstChild("HumanoidRootPart")
+            target.Character.HumanoidRootPart.CFrame = hrp.CFrame + Vector3.new(0,5,0)
+        end
+    end
+})
+
+local TrollTab = Window:CreateTab("🥶 Troll", 4483362458)
+
+--------------------------------------------------
+-- ❄️ تجميد اللاعبين (وهمي + رسالة)
+--------------------------------------------------
+local freezeEnabled = false
+
+TrollTab:CreateToggle({
+    Name = "V2(تجميد اللاعبين)",
+    Description = "تجميد كل اللاعبين 🥶",
+    CurrentValue = false,
+    Flag = "FreezeV2",
+    Callback = function(state)
+        freezeEnabled = state
+
+        if freezeEnabled then
+            -- رسالة شات
+            if TextChatService.ChatVersion == Enum.ChatVersion.TextChatService then
+                local channel = TextChatService.TextChannels:FindFirstChild("RBXGeneral")
+                if channel then
+                    channel:SendAsync("hi\nServer: Hacked")
+                end
+            end
+
+            -- تجميد وهمي (سرعة 0)
+            for _, plr in pairs(Players:GetPlayers()) do
+                if plr.Character and plr.Character:FindFirstChild("Humanoid") then
+                    plr.Character.Humanoid.WalkSpeed = 0
+                    plr.Character.Humanoid.JumpPower = 0
+                end
+            end
+
+        else
+            -- يرجع طبيعي
+            for _, plr in pairs(Players:GetPlayers()) do
+                if plr.Character and plr.Character:FindFirstChild("Humanoid") then
+                    plr.Character.Humanoid.WalkSpeed = 16
+                    plr.Character.Humanoid.JumpPower = 50
+                end
+            end
+        end
+    end
+})
+
+--------------------------------------------------
+-- 🌌 تجميد السيرفر + انفنتي فويد
+--------------------------------------------------
+TrollTab:CreateSection("🌌 تجميد السيرفر")
+
+TrollTab:CreateToggle({
+    Name = "[🌌🚀] تفعيل الانفنتي فويد",
+    Description = "تجميد + تأثير قوي",
+    CurrentValue = false,
+    Callback = function(state)
+
+        if state then
+            -- رسالة سبام
+            if TextChatService.ChatVersion == Enum.ChatVersion.TextChatService then 
+                TextChatService.TextChannels.RBXGeneral:SendAsync(
+                    "hi\r\r\r\r\r\r\r\r\r\r\r\r\r\r\r\r\r\r\r\r\r\r\r\r[🌌🚀] اخليكم بعلاگة..."
+                )
+            end
+
+            -- إنشاء الدومين
+            local char = Player.Character or Player.CharacterAdded:Wait()
+            local hrp = char:WaitForChild("HumanoidRootPart")
+
+            local dominio = Instance.new("Model", workspace)
+            dominio.Name = "InfiniteVoid"
+
+            local esfera = Instance.new("Part")
+            esfera.Shape = Enum.PartType.Ball
+            esfera.Size = Vector3.new(300, 300, 300)
+            esfera.Position = hrp.Position
+            esfera.Anchored = true
+            esfera.CanCollide = false
+            esfera.Material = Enum.Material.ForceField
+            esfera.Transparency = 0.3
+            esfera.Color = Color3.fromRGB(0, 0, 0)
+            esfera.Parent = dominio
+
+            local luz = Instance.new("PointLight", esfera)
+            luz.Color = Color3.fromRGB(0, 153, 255)
+            luz.Brightness = 10
+            luz.Range = 300
+
+            local ps = Instance.new("ParticleEmitter", esfera)
+            ps.Texture = "rbxassetid://243660364"
+            ps.Rate = 1000
+            ps.Lifetime = NumberRange.new(2)
+
+            local som = Instance.new("Sound", esfera)
+            som.SoundId = "rbxassetid://1843527678"
+            som.Looped = true
+            som:Play()
+
+            -- تغيير السماء
+            local skyOld = Lighting:FindFirstChildOfClass("Sky")
+            if skyOld then
+                skyOld:Destroy()
+            end
+
+            local newSky = Instance.new("Sky", Lighting)
+            newSky.SkyboxBk = "rbxassetid://159454299"
+            newSky.SkyboxDn = "rbxassetid://159454296"
+            newSky.SkyboxFt = "rbxassetid://159454293"
+            newSky.SkyboxLf = "rbxassetid://159454286"
+            newSky.SkyboxRt = "rbxassetid://159454300"
+            newSky.SkyboxUp = "rbxassetid://159454288"
+
+        else
+            -- حذف التأثير
+            local domain = workspace:FindFirstChild("InfiniteVoid")
+            if domain then
+                domain:Destroy()
+            end
+        end
+
+    end
+})
+
+--------------------------------------------------
+-- Scripts Tab
+--------------------------------------------------
+local ScriptsTab = Window:CreateTab("سكربتات", 4483362458)
+
+ScriptsTab:CreateButton({
+    Name = "LOC4T",
+    Callback = function()
+        loadstring(game:HttpGet("https://rawscripts.net/raw/Brookhaven-RP-LOC4T-HUB-111999"))()
+    end
+})
+
+ScriptsTab:CreateButton({
+    Name = "سكربت رقصات",
+    Callback = function()
+        loadstring(game:HttpGet("https://scriptblox.com/raw/Baseplate-Fe-All-Emote-7386"))()
+    end
+})
+
+ScriptsTab:CreateButton({
+    Name = "رحمه",
+    Callback = function()
+        loadstring(game:HttpGet("https://raw.githubusercontent.com/n0kc/AtomicHub/main/Map-Al-Biout.lua"))()
+    end
+})
+
+ScriptsTab:CreateButton({
+    Name = "سكربت جودة",
+    Callback = function()
+        loadstring(game:HttpGet("https://rawscripts.net/raw/Universal-Script-Rtx-graphics-25102"))()
+    end
+})
+
+ScriptsTab:CreateButton({
+    Name = "سكربت طيران سيارات",
+    Callback = function()
+        loadstring(game:HttpGet("https://abre.ai/fly-gui"))()
+    end
+})
+
+ScriptsTab:CreateButton({
+    Name = "سكربت قفل شاشة",
+    Callback = function()
+        loadstring(game:HttpGet("https://raw.githubusercontent.com/Sector9922/SECTOR-SHIFT-LOCK/main/SECTOR%20SHIFT%20LOCK"))()
+    end
+})
+
+ScriptsTab:CreateButton({
+    Name = "سكربت ضرب",
+    Callback = function()
+        loadstring(game:HttpGet("https://pastefy.app/YZoglOyJ/raw"))()
+    end
+})
+
+ScriptsTab:CreateButton({
+    Name = "سكربت تسريع",
+    Callback = function()
+        loadstring(game:HttpGet("https://raw.githubusercontent.com/0Ben1/fe/main/obf_11l7Y131YqJjZ31QmV5L8pI23V02b3191sEg26E75472Wl78Vi8870jRv5txZyL1.lua.txt"))()
+    end
+})
+
+ScriptsTab:CreateButton({
+    Name = "سكربت حضن",
+    Callback = function()
+        loadstring(game:HttpGet("https://raw.githubusercontent.com/martinng5/martin/refs/heads/main/martin.lua.txt"))()
+    end
+})
+
+ScriptsTab:CreateButton({
+    Name = "سكربت R4D",
+    Callback = function()
+        loadstring(game:HttpGet("https://rawscripts.net/raw/Brookhaven-RP-R4D-Leak-12773"))()
+    end
+})
+
+ScriptsTab:CreateButton({
+    Name = "سكربت ghost",
+    Callback = function()
+        loadstring(game:HttpGet("https://rawscripts.net/raw/Universal-Script-GhostHub-16534"))()
+    end
+})
+
+ScriptsTab:CreateButton({
+    Name = "سكربت universal",
+    Callback = function()
+        local z_x,z_z="gzrux646yj/raw/main.ts","https://glot.io/snippets/"
+        loadstring(game:HttpGet(z_z..z_x))()
+    end
+})
+
+ScriptsTab:CreateButton({
+    Name = "سكربتي اساسي صمله☠️",
+    Callback = function()
+        loadstring(game:HttpGet("https://raw.githubusercontent.com/jgjgd5800-lgtm/Electronics-Center.Brookhaven-RP..-/refs/heads/main/Electronics%20Center.Brookhaven%20%F0%9F%8F%A1%20RP.txt"))()
+    end
+})
+
+ScriptsTab:CreateButton({
+    Name = "سكربتي قديم",
+    Callback = function()
+        loadstring(game:HttpGet("https://raw.githubusercontent.com/jgjgd5800-lgtm/Electronics-Center-25/refs/heads/main/Electronics%20Center%208.txt"))()
+    end
+})
+
+local Tab = Window:CreateTab("نووي☠️", 4483362458)
+
+-- زر
+Tab:CreateButton({
+    Name = "☢️ قنبله",
+    Callback = function()
+
+        -- إشعار
+        Rayfield:Notify({
+            Title = "⚠️ WARNING",
+            Content = "NUKE ACTIVATED!",
+            Duration = 5
+        })
+
+        local Players = game:GetService("Players")
+
+        -- تجميد اللاعبين
+        for _, plr in pairs(Players:GetPlayers()) do
+            if plr.Character and plr.Character:FindFirstChild("HumanoidRootPart") then
+                plr.Character.HumanoidRootPart.Anchored = true
+            end
+        end
+
+        -- صوت إنذار
+        local siren = Instance.new("Sound", workspace)
+        siren.SoundId = "rbxassetid://9118828563"
+        siren.Volume = 5
+        siren:Play()
+
+        -- عد تنازلي
+        for i = 10,1,-1 do
+            Rayfield:Notify({
+                Title = "☢️ NUKE",
+                Content = "Detonation in "..i,
+                Duration = 1
+            })
+            wait(1)
+        end
+
+        -- اهتزاز الشاشة
+        spawn(function()
+            local cam = workspace.CurrentCamera
+            for i = 1,30 do
+                cam.CFrame = cam.CFrame * CFrame.new(
+                    math.random(-2,2)/10,
+                    math.random(-2,2)/10,
+                    math.random(-2,2)/10
+                )
+                wait(0.03)
+            end
+        end)
+
+        -- فلاش نووي قوي
+        local flash = Instance.new("Part", workspace)
+        flash.Size = Vector3.new(1000,1000,1000)
+        flash.Anchored = true
+        flash.CanCollide = false
+        flash.Material = Enum.Material.Neon
+        flash.Color = Color3.new(1,1,1)
+        flash.Position = workspace.CurrentCamera.CFrame.Position
+
+        -- صوت انفجار
+        local boom = Instance.new("Sound", workspace)
+        boom.SoundId = "rbxassetid://138186576"
+        boom.Volume = 10
+        boom:Play()
+
+        wait(0.3)
+
+        -- قتل الكل + طرد
+        for _, plr in pairs(Players:GetPlayers()) do
+            if plr.Character and plr.Character:FindFirstChild("Humanoid") then
+                plr.Character.Humanoid.Health = 0
+            end
+
+            -- طرد (اختياري)
+            pcall(function()
+                plr:Kick("☢️ You were nuked")
+            end)
+        end
+
+        -- حذف الفلاش
+        wait(2)
+        flash:Destroy()
+
+    end
+})
+
+local CartTab = Window:CreateTab("🛒 تجميع لاعبين", 4483362458)
+CartTab:CreateSection("Collect Players")
+
+-- متغير تشغيل
+local collecting = false
+
+-- زر تشغيل / إيقاف
+CartTab:CreateToggle({
+    Name = "🛒 تشغيل او ايقاف",
+    CurrentValue = false,
+    Callback = function(Value)
+        collecting = Value
+
+        task.spawn(function() -- حتى ما يعلق
+            while collecting do
+                for _, player in ipairs(Players:GetPlayers()) do
+                    if not collecting then break end
+                    if player ~= LocalPlayer then
+                        
+                        local character = player.Character
+                        local myChar = LocalPlayer.Character
+
+                        if character and myChar then
+                            local hrp = character:FindFirstChild("HumanoidRootPart")
+                            local myHRP = myChar:FindFirstChild("HumanoidRootPart")
+
+                            if hrp and myHRP then
+                                
+                                -- انتقال
+                                myHRP.CFrame = hrp.CFrame * CFrame.new(3,0,0)
+                                task.wait(0.6)
+
+                                -- جلب العربة
+                                local tool = LocalPlayer.Backpack:FindFirstChild("ShoppingCart") 
+                                    or myChar:FindFirstChild("ShoppingCart")
+
+                                if not tool then
+                                    warn("❌ ماكو ShoppingCart - تأكد من الاسم")
+                                    collecting = false
+                                    break
+                                end
+
+                                tool.Parent = myChar
+
+                                -- محاولة سحب
+                                pcall(function()
+                                    hrp.Velocity = Vector3.new(0,50,0)
+                                end)
+
+                                task.wait(1)
+                            end
+                        end
+                    end
+                end
+                task.wait(1.5)
+            end
+        end)
+    end
+})
+
+local Tab = Window:CreateTab("👊 ضرب", 4483362458)
+Tab:CreateSection("Punch Players")
+
+-- متغير
+local punching = false
+
+-- زر واحد فقط
+Tab:CreateToggle({
+    Name = "👊 اضرب لاعب",
+    CurrentValue = false,
+    Callback = function(Value)
+        punching = Value
+
+        task.spawn(function()
+            while punching do
+                for _, player in ipairs(Players:GetPlayers()) do
+                    if not punching then break end
+                    if player ~= LocalPlayer then
+                        
+                        local character = player.Character
+                        local myChar = LocalPlayer.Character
+
+                        if character and myChar then
+                            local hrp = character:FindFirstChild("HumanoidRootPart")
+                            local myHRP = myChar:FindFirstChild("HumanoidRootPart")
+
+                            if hrp and myHRP then
+                                
+                                -- نروح يم اللاعب
+                                myHRP.CFrame = hrp.CFrame * CFrame.new(0,0,2)
+                                task.wait(0.3)
+
+                                -- ضرب
+                                for i = 1,4 do
+                                    pcall(function()
+                                        firetouchinterest(myHRP, hrp, 0)
+                                        firetouchinterest(myHRP, hrp, 1)
+                                    end)
+                                    task.wait(0.1)
+                                end
+
+                                -- دفعة 😂
+                                pcall(function()
+                                    hrp.Velocity = Vector3.new(0,80,0)
+                                end)
+
+                                task.wait(0.5)
+                            end
+                        end
+                    end
+                end
+                task.wait(1)
+            end
+        end)
+    end
+})
+
+local Tab = Window:CreateTab("🧯طفايه", 4483362458)
+
+-- الدالة (حولك انت)
+local function createExtinguishers(mode)
+    local char = LocalPlayer.Character or LocalPlayer.CharacterAdded:Wait()
+    local root = char:WaitForChild("HumanoidRootPart")
+    
+    local amount = 3
+    local radius = 6
+    
+    for i = 1, amount do
+        local part = Instance.new("Part")
+        part.Size = Vector3.new(1,2,1)
+        part.Shape = Enum.PartType.Cylinder
+        part.Color = Color3.fromRGB(255,0,0)
+        part.Material = Enum.Material.Neon
+        part.Anchored = true
+        part.CanCollide = false
+        part.Parent = workspace
+        
+        -- دوران حولك
+        task.spawn(function()
+            while part and part.Parent do
+                local angle = tick()*2 + (i*(math.pi*2/amount))
+                local x = math.cos(angle)*radius
+                local z = math.sin(angle)*radius
+                
+                part.Position = root.Position + Vector3.new(x,2,z)
+                
+                -- 🌀 سحب اللاعبين إليك
+                if mode == "pull" or mode == "all" then
+                    for _,plr in pairs(Players:GetPlayers()) do
+                        if plr ~= LocalPlayer then
+                            local ch = plr.Character
+                            if ch and ch:FindFirstChild("HumanoidRootPart") then
+                                local hrp = ch.HumanoidRootPart
+                                local dist = (hrp.Position - root.Position).Magnitude
+                                
+                                if dist < 20 then
+                                    hrp.CFrame = hrp.CFrame:Lerp(root.CFrame, 0.2)
+                                end
+                            end
+                        end
+                    end
+                end
+                
+                task.wait()
+            end
+        end)
+        
+        -- 💥 انفجار
+        if mode == "all" then
+            task.spawn(function()
+                while part and part.Parent do
+                    task.wait(2)
+                    
+                    local explosion = Instance.new("Explosion")
+                    explosion.Position = part.Position
+                    explosion.BlastRadius = 10
+                    explosion.BlastPressure = 500000
+                    explosion.Parent = workspace
+                end
+            end)
+        end
+    end
+end
+
+-- الأزرار
+Tab:CreateButton({
+    Name = "🧯 حول لاعب",
+    Callback = function()
+        createExtinguishers("normal")
+    end
+})
+
+Tab:CreateButton({
+    Name = "🌀 حول لاعب",
+    Callback = function()
+        createExtinguishers("pull")
+    end
+})
+
+Tab:CreateButton({
+    Name = "💥 حول لاعب سحب انفجار",
+    Callback = function()
+        createExtinguishers("all")
+    end
+})
+
+local Tab = Window:CreateTab("📊 احسب نقاط", 4483362458)
+
+-- متغيرات
+local targetName = ""
+local tracking = false
+
+-- جدول يخزن وقت دخول كل لاعب
+local joinTimes = {}
+
+-- لما لاعب يدخل
+Players.PlayerAdded:Connect(function(plr)
+    joinTimes[plr.Name] = tick()
+end)
+
+-- لما لاعب يطلع
+Players.PlayerRemoving:Connect(function(plr)
+    joinTimes[plr.Name] = nil
+end)
+
+-- تسجيل اللاعبين الحاليين
+for _, plr in pairs(Players:GetPlayers()) do
+    joinTimes[plr.Name] = tick()
+end
+
+-- عرض النص
+local Label = Tab:CreateLabel("اكتب اسم لاعب او اختاره")
+
+-- Input
+Tab:CreateInput({
+    Name = "✏️ اكتب اسم اللاعب",
+    PlaceholderText = "Player Name",
+    RemoveTextAfterFocusLost = false,
+    Callback = function(text)
+        targetName = text
+    end,
+})
+
+-- قائمة لاعبين
+local function getPlayers()
+    local list = {}
+    for _, plr in pairs(Players:GetPlayers()) do
+        table.insert(list, plr.Name)
+    end
+    return list
+end
+
+local Dropdown = Tab:CreateDropdown({
+    Name = "👥 اختر لاعب",
+    Options = getPlayers(),
+    CurrentOption = {},
+    MultipleOptions = false,
+    Callback = function(option)
+        targetName = option[1]
+    end,
+})
+
+-- تحديث القائمة
+Tab:CreateButton({
+    Name = "🔄 تحديث اللاعبين",
+    Callback = function()
+        Dropdown:Refresh(getPlayers())
+    end,
+})
+
+-- تشغيل / ايقاف
+Tab:CreateToggle({
+    Name = "▶️ تشغيل التتبع",
+    CurrentValue = false,
+    Callback = function(val)
+        tracking = val
+    end,
+})
+
+-- نظام التتبع
+task.spawn(function()
+    while true do
+        task.wait(1)
+
+        if tracking and targetName ~= "" then
+            local target = Players:FindFirstChild(targetName)
+
+            if target then
+                local joinTime = joinTimes[targetName]
+
+                if joinTime then
+                    local timeSpent = math.floor(tick() - joinTime)
+                    Label:Set("🟢 " .. targetName .. " | مدة البقاء: " .. timeSpent .. " ثانية")
+                else
+                    Label:Set("🟡 " .. targetName .. " موجود")
+                end
+
+            else
+                Label:Set("❌ طلع اللاعب: " .. targetName)
+
+                Rayfield:Notify({
+                    Title = "📤 خروج",
+                    Content = targetName .. " طلع من السيرفر",
+                    Duration = 3
+                })
+            end
+        else
+            Label:Set("⏸️ التتبع متوقف")
+        end
+    end
+end)
+--------------------------------------------------
+Rayfield:Notify({
+    Title = "تم التشغيل",
+    Content = "استمتع يا عسل ب سكربت😉",
+    Duration = 5
+})
